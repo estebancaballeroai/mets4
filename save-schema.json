@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://riedenheim.example/schemas/mandat-service-save-v40.json",
+  "title": "Mandat & Service V4.0 — sauvegarde exportée",
+  "type": "object",
+  "required": ["app", "schemaVersion", "version", "exportedAt", "state"],
+  "properties": {
+    "app": {"const": "mandat-service"},
+    "schemaVersion": {"const": 8},
+    "version": {"const": "4.0.0"},
+    "exportedAt": {"type": "string", "format": "date-time"},
+    "state": {
+      "type": "object",
+      "required": ["schemaVersion", "version", "player", "season", "seasonMonth", "ap", "phase", "career", "completedScenes", "documents", "discoveredFacts", "relations", "project", "nightProject", "nightMap", "commitmentLedger", "performanceLedger"],
+      "properties": {
+        "schemaVersion": {"const": 8},
+        "version": {"const": "4.0.0"},
+        "createdAt": {"type": "string", "format": "date-time"},
+        "updatedAt": {"type": "string", "format": "date-time"},
+        "slot": {"type": "integer", "minimum": 1, "maximum": 3},
+        "language": {"enum": ["fr", "es"]},
+        "season": {"enum": [1, 2, 3]},
+        "seasonMonth": {"type": "integer", "minimum": 0, "maximum": 12},
+        "month": {"type": "integer", "minimum": 0, "maximum": 12},
+        "ap": {"type": "integer", "minimum": 0, "maximum": 16},
+        "phase": {"enum": ["prologue", "career", "night_prologue", "campaign", "season_end"]},
+        "assistanceMode": {"enum": ["accompanied", "standard", "expert"]},
+        "player": {
+          "type": "object",
+          "required": ["name", "profile", "quality", "weakness", "jobId", "level", "xp", "energy", "stress", "skills"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1, "maxLength": 34},
+            "jobId": {"type": "string"},
+            "level": {"type": "integer", "minimum": 1, "maximum": 20},
+            "xp": {"type": "number", "minimum": 0},
+            "energy": {"type": "number", "minimum": 0, "maximum": 100},
+            "stress": {"type": "number", "minimum": 0, "maximum": 100},
+            "skills": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 20}}
+          },
+          "additionalProperties": true
+        },
+        "career": {
+          "type": "object",
+          "required": ["step", "history", "answers", "listAptitude", "hired", "completed"],
+          "properties": {
+            "step": {"type": "integer", "minimum": 0, "maximum": 10},
+            "history": {"type": "string"},
+            "branch": {"type": ["string", "null"]},
+            "listAptitude": {"type": "boolean"},
+            "hired": {"type": "boolean"},
+            "completed": {"type": "boolean"}
+          },
+          "additionalProperties": true
+        },
+        "completedScenes": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "skippedScenes": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "documents": {"type": "array", "items": {"type": "object"}},
+        "discoveredFacts": {"type": "array", "items": {"type": "object"}},
+        "timeline": {"type": "array", "items": {"type": "object"}},
+        "decisionRegister": {"type": "array", "items": {"type": "object"}},
+        "promises": {"type": "array", "items": {"type": "object"}},
+        "delayed": {"type": "array", "items": {"type": "object"}},
+        "workweeks": {"type": "object"},
+        "sceneMethods": {"type": "object", "additionalProperties": {"type": "string"}},
+        "documentDesk": {"type": ["object", "null"]},
+        "team": {"type": ["object", "null"]},
+        "careerDevelopment": {"type": ["object", "null"]},
+        "relations": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 100}},
+        "project": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 100}},
+        "nightProject": {"type": "object"},
+        "nightPrologue": {"type": "object"},
+        "nightMap": {"type": "object"},
+        "commitmentLedger": {"type": "object"},
+        "performanceLedger": {"type": "object"},
+        "season2Archive": {"type": ["object", "null"]},
+        "migration": {"type": ["object", "null"]}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}
